@@ -1,17 +1,23 @@
-import random
-random_number =int(random.randrange(1,100))
-print(random_number)
-user_number = int(input("enter you number"))
-for x in range(6):
-    if random_number < user_number :
-                print(" enter low number")
-                user_number =  int(input(" try agin"))
-    elif random_number > user_number :
-                print("enter hight number")
-                user_number =  int(input(" try agin"))
-    elif random_number == user_number :
+from utils import generate_random_number, get_integer_input, prompt_with_hint
+
+MAX_ATTEMPTS = 6
+
+
+def play():
+    random_number = generate_random_number(1, 100)
+    print(random_number)
+    user_number = get_integer_input("enter you number")
+
+    for _ in range(MAX_ATTEMPTS):
+        if random_number < user_number:
+            user_number = prompt_with_hint(" enter low number")
+        elif random_number > user_number:
+            user_number = prompt_with_hint("enter hight number")
+        else:
             print(" you are winner")
-else:
-        print("you are loser")
-    
-    
+            return
+    print("you are loser")
+
+
+if __name__ == "__main__":
+    play()
